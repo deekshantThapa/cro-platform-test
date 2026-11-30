@@ -1,16 +1,15 @@
 /**
  * Mini CRO Engine — MVP
  *
- * Load order in <head>:
- *   1. cro-variations.js
- *   2. cro-engine.js
+ * Load in <head>:
+ *   1. cro-engine.js
  *
  * QA / preview override:
  *   ?cro_preview=hero_headline_test.variant_b (forces a specific variation)
  */
 
 (function () {
-  const CONFIG_URL = 'http://localhost:5000/api/V1/public/experiments';
+  const CONFIG_URL = 'https://cro-platform-test.onrender.com/api/V1/public/experiments';
   const COOKIE_NAME = 'cro_vid';
   const BUCKET_SIZE = 10000;
 
