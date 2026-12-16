@@ -1,3 +1,5 @@
+const path = require('path');
+
 require('dotenv').config();
 const express = require('express');
 require('express-async-errors'); // lets async controllers throw into the error handler
@@ -20,6 +22,12 @@ app.use('/api/V1/user', userRoute); // POST /register, POST /login
 app.use('/api/V1/code', codeRoute); // experiments (JWT protected)
 
 app.use('/api/V1/public', cors(), publicRoute); // no auth: used by the snippet
+
+app.get('/cro-engine.js', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300');
+  res.type('application/javascript');
+  res.sendFile(path.join(__dirname, 'public', 'cro-engine.js'));
+});
 
 app.use(notFound);
 app.use(errorHandler);
